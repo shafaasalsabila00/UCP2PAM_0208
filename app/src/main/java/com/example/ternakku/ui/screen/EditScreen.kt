@@ -1,5 +1,6 @@
 package com.example.ternakku.ui.screen
 
+import android.widget.Toast
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -30,6 +31,7 @@ fun EditScreen(
         factory = HewanViewModelFactory(SessionManager(LocalContext.current))
     )
 ) {
+    val context = LocalContext.current
     LaunchedEffect(id) { vm.loadDetail(id) }
 
     Scaffold(topBar = {
@@ -42,7 +44,10 @@ fun EditScreen(
             val h = vm.detail
             if (h != null && h.id == id) {
                 HewanForm(h, vm.loading, vm.error, "Update") { req ->
-                    vm.update(id, req) { onBack() }
+                    vm.update(id, req) {
+                        Toast.makeText(context, "Update berhasil", Toast.LENGTH_SHORT).show()
+                        onBack()
+                    }
                 }
             } else if (vm.loading) {
                 CircularProgressIndicator(Modifier.align(Alignment.Center))

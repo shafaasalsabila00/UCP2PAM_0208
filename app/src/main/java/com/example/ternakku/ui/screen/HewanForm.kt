@@ -94,9 +94,15 @@ fun HewanForm(
             onClick = {
                 namaErr = if (nama.isBlank()) "Nama wajib diisi" else null
                 jenisErr = if (jenis.isBlank()) "Jenis wajib diisi" else null
-                hargaErr = if (harga.isBlank()) "Harga wajib diisi" else null
+                val h = harga.toIntOrNull()
+                hargaErr = when {
+                    harga.isBlank() -> "Harga wajib diisi"
+                    h == null -> "Harga harus berupa angka valid"
+                    h <= 0 -> "Harga harus lebih dari 0"
+                    else -> null
+                }
                 if (namaErr == null && jenisErr == null && hargaErr == null) {
-                    onSubmit(HewanRequest(nama.trim(), jenis.trim(), tgl.ifBlank { null }, harga.toInt(), status))
+                    onSubmit(HewanRequest(nama.trim(), jenis.trim(), tgl.ifBlank { null }, h!!, status))
                 }
             }
         ) { Text(if (loading) "Menyimpan..." else submitLabel) }

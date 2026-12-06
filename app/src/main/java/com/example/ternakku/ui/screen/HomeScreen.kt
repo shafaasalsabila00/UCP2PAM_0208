@@ -28,9 +28,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.ternakku.data.local.SessionManager
@@ -88,16 +86,8 @@ fun HomeScreen(
                         items(data, key = { it.id }) { h ->
                             Card(Modifier.fillMaxWidth().clickable { onItemClick(h.id) }) {
                                 Column(Modifier.padding(16.dp)) {
-                                    Text(
-                                        h.nama.replaceFirstChar { it.uppercase() },
-                                        style = MaterialTheme.typography.titleMedium
-                                    )
-                                    Text("${h.jenis.replaceFirstChar { it.uppercase() }} • ${formatRupiah(h.harga)}")
-                                    Text(
-                                        h.status.replaceFirstChar { it.uppercase() },
-                                        fontWeight = FontWeight.SemiBold,
-                                        color = if (h.status == "tersedia") Color(0xFF2E7D32) else Color(0xFFC62828)
-                                    )
+                                    Text(h.nama, style = MaterialTheme.typography.titleMedium)
+                                    Text("${h.jenis} • ${formatRupiah(h.harga)} • ${h.status}")
                                 }
                             }
                         }

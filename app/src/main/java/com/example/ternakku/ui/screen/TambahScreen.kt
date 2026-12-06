@@ -1,5 +1,6 @@
 package com.example.ternakku.ui.screen
 
+import android.widget.Toast
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -26,6 +27,8 @@ fun TambahScreen(
         factory = HewanViewModelFactory(SessionManager(LocalContext.current))
     )
 ) {
+    val context = LocalContext.current
+
     Scaffold(topBar = {
         TopAppBar(
             title = { Text("Tambah Hewan") },
@@ -33,7 +36,12 @@ fun TambahScreen(
         )
     }) { pad ->
         Box(Modifier.padding(pad)) {
-            HewanForm(null, vm.loading, vm.error, "Simpan") { req -> vm.create(req) { onBack() } }
+            HewanForm(null, vm.loading, vm.error, "Simpan") { req ->
+                vm.create(req) {
+                    Toast.makeText(context, "Data berhasil ditambahkan!", Toast.LENGTH_SHORT).show()
+                    onBack()
+                }
+            }
         }
     }
 }
